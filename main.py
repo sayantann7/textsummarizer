@@ -2,6 +2,7 @@ from src.textSummarizer.logging import logger
 from src.textSummarizer.pipeline.data_ingestion import DataIngestionTrainingPipeline
 from src.textSummarizer.pipeline.data_transformation import DataTransformationTrainingPipeline
 from src.textSummarizer.pipeline.model_trainer import ModelTrainerTrainingPipeline
+from src.textSummarizer.pipeline.model_evaluation import ModelEvaluationTrainingPipeline
 
 STAGE_NAME="Data Ingestion stage"
 
@@ -36,3 +37,15 @@ try:
 except Exception as e:
     logger.exception(e)
     raise e
+
+STAGE_NAME = "Model Evaluation stage"
+
+try:
+   logger.info(f"*******************")
+   logger.info(f">>>>>> stage {STAGE_NAME} started <<<<<<")
+   model_evaluation = ModelEvaluationTrainingPipeline()
+   model_evaluation.initiate_model_evaluation()
+   logger.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx==========x")
+except Exception as e:
+        logger.exception(e)
+        raise e
